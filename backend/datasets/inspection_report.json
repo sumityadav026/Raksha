@@ -1,0 +1,324 @@
+{
+  "dataset_id": "ai4privacy/pii-masking-300k",
+  "splits": {
+    "train": {
+      "num_rows": 177677,
+      "columns": [
+        "source_text",
+        "target_text",
+        "privacy_mask",
+        "span_labels",
+        "mbert_text_tokens",
+        "mbert_bio_labels",
+        "id",
+        "language",
+        "set"
+      ],
+      "features": {
+        "source_text": "Value('string')",
+        "target_text": "Value('string')",
+        "privacy_mask": "List({'value': Value('string'), 'start': Value('int64'), 'end': Value('int64'), 'label': Value('string')})",
+        "span_labels": "Value('string')",
+        "mbert_text_tokens": "List(Value('string'))",
+        "mbert_bio_labels": "List(Value('string'))",
+        "id": "Value('string')",
+        "language": "Value('string')",
+        "set": "Value('string')"
+      }
+    },
+    "validation": {
+      "num_rows": 47728,
+      "columns": [
+        "source_text",
+        "target_text",
+        "privacy_mask",
+        "span_labels",
+        "mbert_text_tokens",
+        "mbert_bio_labels",
+        "id",
+        "language",
+        "set"
+      ],
+      "features": {
+        "source_text": "Value('string')",
+        "target_text": "Value('string')",
+        "privacy_mask": "List({'value': Value('string'), 'start': Value('int64'), 'end': Value('int64'), 'label': Value('string')})",
+        "span_labels": "Value('string')",
+        "mbert_text_tokens": "List(Value('string'))",
+        "mbert_bio_labels": "List(Value('string'))",
+        "id": "Value('string')",
+        "language": "Value('string')",
+        "set": "Value('string')"
+      }
+    }
+  },
+  "license_info": {
+    "license": "other",
+    "license_name": "license.md",
+    "license_link": null,
+    "tags": [
+      "task_categories:text-classification",
+      "task_categories:token-classification",
+      "task_categories:table-question-answering",
+      "task_categories:question-answering",
+      "task_categories:zero-shot-classification",
+      "task_categories:summarization",
+      "task_categories:feature-extraction",
+      "task_categories:text-generation",
+      "task_categories:translation",
+      "task_categories:fill-mask",
+      "task_categories:tabular-classification",
+      "task_categories:tabular-to-text",
+      "task_categories:table-to-text",
+      "task_categories:text-retrieval",
+      "task_categories:other",
+      "multilinguality:multilingual",
+      "source_datasets:original",
+      "language:en",
+      "language:fr",
+      "language:de"
+    ]
+  },
+  "language_distribution": {
+    "French": 31447,
+    "German": 29976,
+    "English": 29908,
+    "Italian": 29066,
+    "Spanish": 28847,
+    "Dutch": 28433
+  },
+  "entity_label_distribution": {
+    "TIME": 89225,
+    "USERNAME": 65405,
+    "IDCARD": 60014,
+    "SOCIALNUMBER": 59142,
+    "EMAIL": 58655,
+    "PASSPORT": 56759,
+    "DRIVERLICENSE": 55758,
+    "BOD": 54701,
+    "LASTNAME1": 54272,
+    "IP": 51724,
+    "GIVENNAME1": 48494,
+    "SEX": 47606,
+    "CITY": 46460,
+    "TEL": 46410,
+    "POSTCODE": 45316,
+    "STREET": 44645,
+    "STATE": 44557,
+    "BUILDING": 44454,
+    "TITLE": 40751,
+    "COUNTRY": 40040,
+    "DATE": 39735,
+    "PASS": 38296,
+    "SECADDRESS": 18542,
+    "LASTNAME2": 13634,
+    "GIVENNAME2": 12796,
+    "GEOCOORD": 4557,
+    "LASTNAME3": 4393,
+    "CARDISSUER": 50
+  },
+  "bio_label_sample": {
+    "O": 476571,
+    "I-IP": 17361,
+    "I-EMAIL": 13240,
+    "I-DRIVERLICENSE": 9503,
+    "I-USERNAME": 8713,
+    "I-BOD": 7368,
+    "I-SOCIALNUMBER": 7122,
+    "I-TEL": 6404,
+    "I-IDCARD": 6029,
+    "I-CITY": 5097,
+    "I-PASSPORT": 5078,
+    "I-STREET": 4677,
+    "I-DATE": 4551,
+    "I-TIME": 4176,
+    "I-LASTNAME1": 4139,
+    "I-PASS": 4037,
+    "I-GIVENNAME1": 3071,
+    "I-POSTCODE": 2300,
+    "I-SEX": 2295,
+    "I-TITLE": 2144,
+    "B-TIME": 2000,
+    "B-USERNAME": 1825,
+    "I-COUNTRY": 1738,
+    "B-EMAIL": 1417,
+    "B-SOCIALNUMBER": 1404,
+    "B-IDCARD": 1372,
+    "I-SECADDRESS": 1357,
+    "B-BOD": 1339,
+    "B-LASTNAME1": 1325,
+    "B-PASSPORT": 1301,
+    "B-GIVENNAME1": 1265,
+    "B-DRIVERLICENSE": 1213,
+    "I-LASTNAME2": 1178,
+    "B-IP": 1124,
+    "B-TITLE": 1117,
+    "I-STATE": 1098,
+    "B-TEL": 1034,
+    "B-SEX": 1010,
+    "B-PASS": 907,
+    "B-BUILDING": 896
+  },
+  "quality_checks": {
+    "train_total": 177677,
+    "missing_source_text": 0,
+    "malformed_privacy_mask": 0,
+    "span_out_of_bounds": 7,
+    "token_bio_length_mismatch": 0,
+    "exact_duplicate_source_texts": 25
+  },
+  "sample_rows": {
+    "train": {
+      "source_text": "Subject: Group Messaging for Admissions Process\n\nGood morning, everyone,\n\nI hope this message finds you well. As we continue our admissions processes, I would like to update you on the latest developments and key information. Please find below the timeline for our upcoming meetings:\n\n- wynqvrh053 - Meeting at 10:20am\n- luka.burg - Meeting at 21\n- qahil.wittauer - Meeting at quarter past 13\n- gholamhossein.ruschke - Meeting at 9:47 PM\n- pdmjrsyoz1460 ",
+      "target_text": "Subject: Group Messaging for Admissions Process\n\nGood morning, everyone,\n\nI hope this message finds you well. As we continue our admissions processes, I would like to update you on the latest developments and key information. Please find below the timeline for our upcoming meetings:\n\n- [USERNAME] - Meeting at [TIME]\n- [USERNAME] - Meeting at [TIME]\n- [USERNAME] - Meeting at [TIME]\n- [USERNAME] - Meeting at [TIME]\n- [USERNAME] ",
+      "privacy_mask": [
+        {
+          "value": "wynqvrh053",
+          "start": 287,
+          "end": 297,
+          "label": "USERNAME"
+        },
+        {
+          "value": "10:20am",
+          "start": 311,
+          "end": 318,
+          "label": "TIME"
+        },
+        {
+          "value": "luka.burg",
+          "start": 321,
+          "end": 330,
+          "label": "USERNAME"
+        },
+        {
+          "value": "21",
+          "start": 344,
+          "end": 346,
+          "label": "TIME"
+        },
+        {
+          "value": "qahil.wittauer",
+          "start": 349,
+          "end": 363,
+          "label": "USERNAME"
+        },
+        {
+          "value": "quarter past 13",
+          "start": 377,
+          "end": 392,
+          "label": "TIME"
+        },
+        {
+          "value": "gholamhossein.ruschke",
+          "start": 395,
+          "end": 416,
+          "label": "USERNAME"
+        },
+        {
+          "value": "9:47 PM",
+          "start": 430,
+          "end": 437,
+          "label": "TIME"
+        },
+        {
+          "value": "pdmjrsyoz1460",
+          "start": 440,
+          "end": 453,
+          "label": "USERNAME"
+        }
+      ],
+      "span_labels": "[[440, 453, \"USERNAME\"], [430, 437, \"TIME\"], [395, 416, \"USERNAME\"], [377, 392, \"TIME\"], [349, 363, \"USERNAME\"], [344, 346, \"TIME\"], [321, 330, \"USERNAME\"], [311, 318, \"TIME\"], [287, 297, \"USERNAME\"]]",
+      "mbert_text_tokens": [
+        "Sub",
+        "##ject",
+        ":",
+        "Group",
+        "Mess",
+        "##aging",
+        "for",
+        "Ad",
+        "##mission",
+        "##s",
+        "Process",
+        "Good",
+        "... (121 items)"
+      ],
+      "mbert_bio_labels": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "... (121 items)"
+      ],
+      "id": "40767A",
+      "language": "English",
+      "set": "train"
+    },
+    "validation": {
+      "source_text": "On the video sharing platform for educational content, a lively discussion unfolded among users from different locales within the UK.\n\nThe comment thread began with paaltwvkjuijwbj957 expressing admiration for the video's insightful content, followed by 2005zheng.monckton adding a clarification on a complex topic. 43CU chimed in with a question for clarification, an",
+      "target_text": "On the video sharing platform for educational content, a lively discussion unfolded among users from different locales within the UK.\n\nThe comment thread began with [USERNAME] expressing admiration for the video's insightful content, followed by [USERNAME] adding a clarification on a complex topic. [USERNAME] chimed in with a question for clarification, an",
+      "privacy_mask": [
+        {
+          "value": "paaltwvkjuijwbj957",
+          "start": 165,
+          "end": 183,
+          "label": "USERNAME"
+        },
+        {
+          "value": "2005zheng.monckton",
+          "start": 254,
+          "end": 272,
+          "label": "USERNAME"
+        },
+        {
+          "value": "43CU",
+          "start": 316,
+          "end": 320,
+          "label": "USERNAME"
+        }
+      ],
+      "span_labels": "[[316, 320, \"USERNAME\"], [254, 272, \"USERNAME\"], [165, 183, \"USERNAME\"]]",
+      "mbert_text_tokens": [
+        "On",
+        "the",
+        "video",
+        "sharing",
+        "platform",
+        "for",
+        "educational",
+        "content",
+        ",",
+        "a",
+        "live",
+        "##ly",
+        "... (90 items)"
+      ],
+      "mbert_bio_labels": [
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "... (90 items)"
+      ],
+      "id": "40770A",
+      "language": "English",
+      "set": "validation"
+    }
+  }
+}

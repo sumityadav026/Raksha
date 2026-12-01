@@ -1,0 +1,370 @@
+{
+  "base_model": "bert-base-cased",
+  "language": "English",
+  "device": "mps",
+  "dataset": "ai4privacy/pii-masking-300k",
+  "splits": {
+    "train": 12000,
+    "validation": 2000,
+    "test": 2000
+  },
+  "num_bio_labels": 49,
+  "epochs": 3,
+  "batch_size": 16,
+  "learning_rate": 3e-05,
+  "training_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.4392,
+      "val_precision": 0.9066,
+      "val_recall": 0.9467,
+      "val_f1": 0.9262
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.07,
+      "val_precision": 0.9309,
+      "val_recall": 0.9575,
+      "val_f1": 0.944
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0461,
+      "val_precision": 0.9422,
+      "val_recall": 0.9636,
+      "val_f1": 0.9528
+    }
+  ],
+  "baseline_test_metrics": {
+    "precision": 0.0006,
+    "recall": 0.0098,
+    "f1": 0.0012,
+    "per_entity": {
+      "BOD": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 606.0
+      },
+      "BUILDING": {
+        "precision": 0.0027,
+        "recall": 0.1947,
+        "f1-score": 0.0054,
+        "support": 493.0
+      },
+      "CARDISSUER": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "CITY": {
+        "precision": 0.0011,
+        "recall": 0.006,
+        "f1-score": 0.0019,
+        "support": 500.0
+      },
+      "COUNTRY": {
+        "precision": 0.0022,
+        "recall": 0.0268,
+        "f1-score": 0.004,
+        "support": 411.0
+      },
+      "DATE": {
+        "precision": 0.0001,
+        "recall": 0.0024,
+        "f1-score": 0.0002,
+        "support": 420.0
+      },
+      "DRIVERLICENSE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 633.0
+      },
+      "EMAIL": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 667.0
+      },
+      "GEOCOORD": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 59.0
+      },
+      "IDCARD": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 624.0
+      },
+      "IP": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 546.0
+      },
+      "PASS": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 391.0
+      },
+      "PASSPORT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 581.0
+      },
+      "PERSON": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1465.0
+      },
+      "PHONE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 562.0
+      },
+      "POSTCODE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 490.0
+      },
+      "SECADDRESS": {
+        "precision": 0.0,
+        "recall": 0.0045,
+        "f1-score": 0.0,
+        "support": 220.0
+      },
+      "SEX": {
+        "precision": 0.0003,
+        "recall": 0.0096,
+        "f1-score": 0.0006,
+        "support": 523.0
+      },
+      "SOCIALNUMBER": {
+        "precision": 0.0003,
+        "recall": 0.0081,
+        "f1-score": 0.0006,
+        "support": 617.0
+      },
+      "STATE": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 507.0
+      },
+      "STREET": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 473.0
+      },
+      "TIME": {
+        "precision": 0.0007,
+        "recall": 0.0023,
+        "f1-score": 0.0011,
+        "support": 877.0
+      },
+      "TITLE": {
+        "precision": 0.0001,
+        "recall": 0.0022,
+        "f1-score": 0.0002,
+        "support": 460.0
+      },
+      "USERNAME": {
+        "precision": 0.0006,
+        "recall": 0.0014,
+        "f1-score": 0.0009,
+        "support": 705.0
+      },
+      "micro avg": {
+        "precision": 0.0006,
+        "recall": 0.0098,
+        "f1-score": 0.0012,
+        "support": 12830.0
+      },
+      "macro avg": {
+        "precision": 0.0003,
+        "recall": 0.0107,
+        "f1-score": 0.0006,
+        "support": 12830.0
+      },
+      "weighted avg": {
+        "precision": 0.0003,
+        "recall": 0.0098,
+        "f1-score": 0.0006,
+        "support": 12830.0
+      }
+    }
+  },
+  "finetuned_test_metrics": {
+    "precision": 0.9356,
+    "recall": 0.9611,
+    "f1": 0.9482,
+    "per_entity": {
+      "BOD": {
+        "precision": 0.9483,
+        "recall": 0.9686,
+        "f1-score": 0.9584,
+        "support": 606.0
+      },
+      "BUILDING": {
+        "precision": 0.9511,
+        "recall": 0.9858,
+        "f1-score": 0.9681,
+        "support": 493.0
+      },
+      "CITY": {
+        "precision": 0.9387,
+        "recall": 0.98,
+        "f1-score": 0.9589,
+        "support": 500.0
+      },
+      "COUNTRY": {
+        "precision": 0.9481,
+        "recall": 0.9781,
+        "f1-score": 0.9629,
+        "support": 411.0
+      },
+      "DATE": {
+        "precision": 0.8482,
+        "recall": 0.9048,
+        "f1-score": 0.8756,
+        "support": 420.0
+      },
+      "DRIVERLICENSE": {
+        "precision": 0.9222,
+        "recall": 0.9368,
+        "f1-score": 0.9295,
+        "support": 633.0
+      },
+      "EMAIL": {
+        "precision": 0.9792,
+        "recall": 0.988,
+        "f1-score": 0.9836,
+        "support": 667.0
+      },
+      "GEOCOORD": {
+        "precision": 0.9355,
+        "recall": 0.9831,
+        "f1-score": 0.9587,
+        "support": 59.0
+      },
+      "IDCARD": {
+        "precision": 0.9219,
+        "recall": 0.9455,
+        "f1-score": 0.9335,
+        "support": 624.0
+      },
+      "IP": {
+        "precision": 0.9675,
+        "recall": 0.9799,
+        "f1-score": 0.9736,
+        "support": 546.0
+      },
+      "PASS": {
+        "precision": 0.8815,
+        "recall": 0.913,
+        "f1-score": 0.897,
+        "support": 391.0
+      },
+      "PASSPORT": {
+        "precision": 0.9015,
+        "recall": 0.9604,
+        "f1-score": 0.93,
+        "support": 581.0
+      },
+      "PERSON": {
+        "precision": 0.9143,
+        "recall": 0.9611,
+        "f1-score": 0.9371,
+        "support": 1465.0
+      },
+      "PHONE": {
+        "precision": 0.9673,
+        "recall": 0.9484,
+        "f1-score": 0.9578,
+        "support": 562.0
+      },
+      "POSTCODE": {
+        "precision": 0.9524,
+        "recall": 0.9796,
+        "f1-score": 0.9658,
+        "support": 490.0
+      },
+      "SECADDRESS": {
+        "precision": 0.9587,
+        "recall": 0.95,
+        "f1-score": 0.9543,
+        "support": 220.0
+      },
+      "SEX": {
+        "precision": 0.9732,
+        "recall": 0.9713,
+        "f1-score": 0.9722,
+        "support": 523.0
+      },
+      "SOCIALNUMBER": {
+        "precision": 0.9147,
+        "recall": 0.9384,
+        "f1-score": 0.9264,
+        "support": 617.0
+      },
+      "STATE": {
+        "precision": 0.9691,
+        "recall": 0.9901,
+        "f1-score": 0.9795,
+        "support": 507.0
+      },
+      "STREET": {
+        "precision": 0.9587,
+        "recall": 0.981,
+        "f1-score": 0.9697,
+        "support": 473.0
+      },
+      "TIME": {
+        "precision": 0.9532,
+        "recall": 0.9749,
+        "f1-score": 0.9639,
+        "support": 877.0
+      },
+      "TITLE": {
+        "precision": 0.9271,
+        "recall": 0.9674,
+        "f1-score": 0.9468,
+        "support": 460.0
+      },
+      "USERNAME": {
+        "precision": 0.9146,
+        "recall": 0.9262,
+        "f1-score": 0.9204,
+        "support": 705.0
+      },
+      "micro avg": {
+        "precision": 0.9356,
+        "recall": 0.9611,
+        "f1-score": 0.9482,
+        "support": 12830.0
+      },
+      "macro avg": {
+        "precision": 0.9368,
+        "recall": 0.9614,
+        "f1-score": 0.9489,
+        "support": 12830.0
+      },
+      "weighted avg": {
+        "precision": 0.936,
+        "recall": 0.9611,
+        "f1-score": 0.9483,
+        "support": 12830.0
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Python / Virtualenv
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Large model weight binaries (>100MB GitHub limit; regenerate via backend/training/train_bert_ner.py)
+backend/models/raksha-bert-pii/*.safetensors
+backend/models/raksha-bert-pii/*.bin
+
+# Runtime stats & OS files
+backend/app/raksha_stats.json
+.DS_Store
+*.log

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Raksha Webpage Scanner & Highlighter Test</title>
+  </head>
+  <body>
+    <nav>Navigation Sign In Privacy Policy</nav>
+    <div style="display:none">HIDDEN_SECRET_SHOULD_NOT_BE_EXTRACTED 9999999999</div>
+    <input type="password" value="SuperSecretPassword123" />
+
+    <main>
+      <h1>University Student Portal — Lovely Professional University</h1>
+      <p>Student Name: Rahul Sharma | Email: rahul@example.com | Phone: 9876543210</p>
+      <table>
+        <tr><th>Enrollment No</th><td>BT21CSE042</td></tr>
+        <tr><th>DOB</th><td>15/08/2003</td></tr>
+      </table>
+      <div contenteditable="true" id="compose-box">Draft message for LinkedIn / Gmail / ChatGPT: Contact rahul@example.com</div>
+      <textarea id="form-notes">Google Forms note: PAN ABCDE1234F</textarea>
+    </main>
+
+    <pre id="test-output"></pre>
+
+    <script>
+      // Stub chrome.runtime for standalone headless Chrome testing
+      window.chrome = {
+        runtime: {
+          id: 'test-ext-id',
+          onMessage: {
+            _listeners: [],
+            addListener(fn) { this._listeners.push(fn); },
+            dispatch(msg) {
+              let out = null;
+              this._listeners.forEach((fn) => fn(msg, {}, (r) => { out = r; }));
+              return out;
+            }
+          },
+          sendMessage: () => Promise.resolve({}),
+        }
+      };
+    </script>
+    <script src="../../extension/content/webpage_scanner.js"></script>
+    <script>
+      const extracted = window.chrome.runtime.onMessage.dispatch({ type: 'RAKSHA_EXTRACT_PAGE_TEXT' });
+      const idxEmail = extracted.text.indexOf('rahul@example.com');
+      const idxEnroll = extracted.text.indexOf('BT21CSE042');
+      const hlRes = window.chrome.runtime.onMessage.dispatch({
+        type: 'RAKSHA_HIGHLIGHT_PAGE',
+        payload: {
+          detections: [
+            { entity: 'EMAIL', category: 'Contact', start: idxEmail, end: idxEmail + 17, confidence: 0.98 },
+            { entity: 'ENROLLMENT_NUMBER', category: 'Government ID', start: idxEnroll, end: idxEnroll + 10, confidence: 0.90 }
+          ]
+        }
+      });
+      const overlayCount = document.getElementById('raksha-highlight-overlay-root')?.children.length || 0;
+      const report = {
+        extractedOk: extracted.ok,
+        hasUniversity: extracted.text.includes('Lovely Professional University'),
+        hasContentEditable: extracted.text.includes('Draft message for LinkedIn'),
+        hasTextarea: extracted.text.includes('PAN ABCDE1234F'),
+        excludedHidden: !extracted.text.includes('HIDDEN_SECRET_SHOULD_NOT_BE_EXTRACTED'),
+        excludedPassword: !extracted.text.includes('SuperSecretPassword123'),
+        excludedNav: !extracted.text.includes('Navigation Sign In'),
+        highlightedRects: hlRes.highlighted,
+        overlayChildren: overlayCount,
+      };
+      document.getElementById('test-output').textContent = JSON.stringify(report, null, 2);
+    </script>
+  </body>
+</html>

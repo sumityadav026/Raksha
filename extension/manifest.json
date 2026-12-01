@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "Raksha — AI Browser Privacy Shield",
+  "version": "1.0.0",
+  "description": "Local AI-powered PII detection and irreversible selective image & text redaction before sharing online.",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "https://web.whatsapp.com/*",
+    "https://mail.google.com/*",
+    "https://www.instagram.com/*",
+    "https://www.linkedin.com/*",
+    "https://web.telegram.org/*",
+    "https://chatgpt.com/*",
+    "https://docs.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service_worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Raksha Privacy Shield",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*",
+        "https://mail.google.com/*",
+        "https://www.instagram.com/*",
+        "https://www.linkedin.com/*",
+        "https://web.telegram.org/*",
+        "https://chatgpt.com/*",
+        "https://docs.google.com/*"
+      ],
+      "js": [
+        "adapters/site_adapters.js",
+        "content/dom_password_guard.js",
+        "content/interceptor.js",
+        "content/input_protector.js",
+        "content/webpage_scanner.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

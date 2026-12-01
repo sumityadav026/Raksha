@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Raksha Side Panel</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 14px; background: #0f172a; color: #f1f5f9; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+      h1 { font-size: 15px; color: #10b981; margin: 0; }
+      .domain-pill { font-size: 10px; padding: 2px 8px; border-radius: 999px; background: #1e293b; color: #94a3b8; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      p { font-size: 11px; color: #94a3b8; margin: 0 0 10px; }
+      textarea { width: 100%; background: #020617; color: #f1f5f9; border: 1px solid #334155; border-radius: 8px; padding: 8px; font-size: 12px; resize: vertical; }
+      button { border: none; border-radius: 8px; padding: 8px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+      button:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn-pri { background: #059669; color: #fff; }
+      .btn-sec { background: #0284c7; color: #fff; }
+      .btn-dark { background: #1e293b; color: #e2e8f0; }
+      .btn-sm { padding: 4px 8px; font-size: 11px; }
+      .feedback { font-size: 11px; padding: 7px 9px; border-radius: 8px; margin-top: 8px; display: none; }
+      .feedback.err { display: block; background: rgba(244,63,94,0.12); border: 1px solid rgba(244,63,94,0.35); color: #fda4af; }
+      .feedback.ok { display: block; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; }
+      .feedback.info { display: block; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; }
+      .feedback.warn { display: block; background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.35); color: #fcd34d; }
+      .summary { background: #020617; border: 1px solid #1e293b; border-radius: 8px; padding: 8px; margin-top: 8px; font-size: 11px; display: none; }
+      .cat-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+      .cat-pill { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #1e293b; color: #cbd5e1; }
+      .sel-bar { display: none; justify-content: space-between; align-items: center; margin-top: 8px; }
+      .list { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; max-height: 230px; overflow-y: auto; }
+      .item { display: flex; gap: 8px; align-items: flex-start; background: #020617; border: 1px solid #1e293b; border-radius: 8px; padding: 7px; font-size: 11px; cursor: pointer; }
+      .item.sel { border-color: #10b981; background: rgba(16,185,129,0.08); }
+      .badge { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: #1e293b; color: #38bdf8; }
+      .out { background: #020617; border: 1px solid #10b981; border-radius: 8px; padding: 10px; font-size: 11px; margin-top: 8px; white-space: pre-wrap; word-break: break-word; display: none; }
+    </style>
+  </head>
+  <body>
+    <div class="hdr">
+      <h1>Raksha Privacy Shield</h1>
+      <span id="sp-domain" class="domain-pill">Active Tab</span>
+    </div>
+    <p>Automatically scan the active webpage or paste text for local BERT + regex PII protection.</p>
+
+    <div style="display:flex;gap:6px;margin-bottom:8px;">
+      <button id="sp-scan-page" type="button" class="btn-pri" style="flex:1;">Scan Current Page</button>
+      <button id="sp-clear-hl" type="button" class="btn-dark btn-sm">Clear Highlights</button>
+    </div>
+
+    <div id="sp-page-notice" class="feedback warn"></div>
+
+    <textarea id="sp-input" rows="3" placeholder="Or paste custom text here for Quick Text Shield..."></textarea>
+    <div style="display:flex;gap:6px;margin-top:6px;">
+      <button id="sp-scan" type="button" class="btn-dark" style="flex:1;">Scan Text Box</button>
+      <button id="sp-redact" type="button" class="btn-sec" style="flex:1;" disabled>Redact Selected</button>
+    </div>
+
+    <div id="sp-feedback" class="feedback"></div>
+    <div id="sp-risk" class="feedback"></div>
+
+    <div id="sp-summary" class="summary">
+      <div style="display:flex;justify-content:space-between;">
+        <span>Total Detected: <strong id="sp-total">0</strong></span>
+        <span id="sp-status-lbl" style="color:#10b981;">Ready</span>
+      </div>
+      <div id="sp-cats" class="cat-pills"></div>
+    </div>
+
+    <div id="sp-sel-bar" class="sel-bar">
+      <span style="font-size:11px;color:#94a3b8;">Select entities to redact:</span>
+      <div style="display:flex;gap:4px;">
+        <button id="sp-all" type="button" class="btn-dark btn-sm">All</button>
+        <button id="sp-none" type="button" class="btn-dark btn-sm">None</button>
+      </div>
+    </div>
+
+    <div id="sp-list" class="list"></div>
+    <div id="sp-out" class="out"></div>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

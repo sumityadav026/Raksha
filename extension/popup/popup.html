@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Raksha</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { width: 380px; margin: 0; padding: 14px; background: #0f172a; color: #f1f5f9; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+      .title { font-size: 15px; font-weight: 700; color: #10b981; margin: 0; }
+      .pill { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #1e293b; color: #94a3b8; }
+      .pill.ok { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+      .pill.bad { background: rgba(244,63,94,0.15); color: #fda4af; }
+      .card { background: #020617; border: 1px solid #1e293b; border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 12px; }
+      .row { display: flex; justify-content: space-between; padding: 3px 0; color: #cbd5e1; }
+      .sec-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+      .sec-title { font-size: 12px; font-weight: 600; color: #e2e8f0; }
+      .link-btn { background: none; border: none; color: #38bdf8; font-size: 11px; cursor: pointer; padding: 0; width: auto; margin: 0; font-weight: 500; }
+      textarea { width: 100%; background: #0f172a; color: #f1f5f9; border: 1px solid #334155; border-radius: 8px; padding: 8px; font-size: 12px; resize: vertical; font-family: inherit; }
+      textarea:focus { outline: none; border-color: #10b981; }
+      .actions { display: flex; gap: 6px; margin-top: 8px; }
+      button { width: 100%; border: none; border-radius: 8px; padding: 8px 10px; font-size: 12px; font-weight: 600; cursor: pointer; margin-top: 6px; transition: opacity 0.15s; }
+      button:disabled { opacity: 0.45; cursor: not-allowed; }
+      .btn-pri { background: #059669; color: #fff; margin-top: 0; }
+      .btn-sky { background: #0284c7; color: #fff; margin-top: 0; }
+      .btn-sec { background: #1e293b; color: #e2e8f0; }
+      .feedback { font-size: 11px; padding: 7px 9px; border-radius: 8px; margin-top: 8px; display: none; }
+      .feedback.err { display: block; background: rgba(244,63,94,0.12); border: 1px solid rgba(244,63,94,0.35); color: #fda4af; }
+      .feedback.ok { display: block; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); color: #6ee7b7; }
+      .feedback.info { display: block; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; }
+      .list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; max-height: 165px; overflow-y: auto; }
+      .item { display: flex; align-items: flex-start; gap: 8px; background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 7px; font-size: 11px; cursor: pointer; }
+      .item.sel { border-color: #10b981; background: rgba(16,185,129,0.08); }
+      .badge { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: #1e293b; color: #38bdf8; }
+      .src { font-size: 10px; color: #94a3b8; margin-left: 4px; }
+      .out { background: #0f172a; border: 1px solid #10b981; border-radius: 8px; padding: 8px; font-size: 11px; margin-top: 8px; white-space: pre-wrap; word-break: break-word; color: #d1fae5; display: none; }
+      .footer-btns { display: flex; gap: 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="hdr">
+      <h1 class="title">RAKSHA</h1>
+      <span id="status-pill" class="pill">Checking…</span>
+    </div>
+
+    <div class="card">
+      <div class="row"><span>BERT NER</span><strong id="bert-st">—</strong></div>
+      <div class="row"><span>Tesseract OCR</span><strong id="ocr-st">—</strong></div>
+      <div class="row"><span>Total Scans</span><strong id="scans-st">0</strong></div>
+      <div class="row"><span>Entities Protected</span><strong id="prot-st">0</strong></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-hdr">
+        <span class="sec-title">Quick Text Privacy Scan</span>
+        <button id="load-sample-btn" type="button" class="link-btn">Load Sample</button>
+      </div>
+      <textarea id="scan-input" rows="3" placeholder="Paste or type text to detect PII locally..."></textarea>
+      <div class="actions">
+        <button id="scan-btn" type="button" class="btn-pri">Scan Text</button>
+        <button id="redact-btn" type="button" class="btn-sky" disabled>Redact Selected</button>
+      </div>
+      <div id="scan-feedback" class="feedback"></div>
+      <div id="scan-results" class="list"></div>
+      <div id="sanitized-output" class="out"></div>
+    </div>
+
+    <div class="footer-btns">
+      <button id="open-sidepanel" type="button" class="btn-sec">Side Panel</button>
+      <button id="open-dashboard" type="button" class="btn-sec">Full Dashboard</button>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

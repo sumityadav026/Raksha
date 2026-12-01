@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Raksha Mock Website Upload Replacement Test</title>
+  </head>
+  <body>
+    <h1>Raksha Mock Site Integration Harness</h1>
+    <form id="loginForm">
+      <input type="password" name="pw" />
+      <input type="file" id="login-file" />
+    </form>
+    <div id="upload-zone">
+      <input type="file" id="share-file" accept="image/png,image/jpeg,image/webp" />
+    </div>
+    <pre id="results"></pre>
+    <script src="../../extension/adapters/site_adapters.js"></script>
+    <script>
+      (function runAdapterTests() {
+        const api = window.__RAKSHA_ADAPTERS__;
+        const hosts = [
+          'web.whatsapp.com',
+          'mail.google.com',
+          'www.instagram.com',
+          'www.linkedin.com',
+          'web.telegram.org',
+        ];
+        const report = {
+          hostMatches: hosts.map((h) => ({ host: h, adapter: api.getActiveAdapter(h).id })),
+          loginExcluded: api.getActiveAdapter('www.instagram.com').isLoginElement(document.getElementById('login-file')),
+          shareAllowed: !api.getActiveAdapter('web.whatsapp.com').isLoginElement(document.getElementById('share-file')),
+          replacementVerified: false,
+        };
+
+        const inputEl = document.getElementById('share-file');
+        const redactedFile = new File([new Uint8Array([137, 80, 78, 71])], 'sample_raksha_redacted.png', {
+          type: 'image/png',
+        });
+        const check = api.replaceInputFileVerified(inputEl, redactedFile);
+        report.replacementVerified = check.ok && inputEl.files[0].name === 'sample_raksha_redacted.png';
+        document.getElementById('results').textContent = JSON.stringify(report, null, 2);
+        window.__MOCK_TEST_REPORT__ = report;
+      })();
+    </script>
+  </body>
+</html>
